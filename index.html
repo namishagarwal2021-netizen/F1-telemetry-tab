@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b10">
+  <title>F1 Telemetry Lab</title>
+  <style>
+    :root{color-scheme:dark;--bg:#080b10;--panel:#111720;--line:#263241;--muted:#8b98a9;--text:#f3f6fa;--cyan:#00b8e6;--red:#ff4655}
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(ellipse at 80% -20%,#123044 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    .wrap{max-width:1120px;margin:auto;padding:28px 20px 56px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:22px}
+    .brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(145deg,#00b8e6,#006d9d);display:grid;place-items:center;font-weight:900;color:#001018;letter-spacing:-2px}
+    .eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);font-weight:800}
+    h1{font-size:clamp(23px,4vw,34px);letter-spacing:-.04em;margin:2px 0 0}
+    .status{display:inline-flex;align-items:center;gap:9px;border:1px solid #614a2a;background:#241b11;color:#f5c27b;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:700;white-space:nowrap}
+    .dot{width:7px;height:7px;border-radius:50%;background:#e6a84f;box-shadow:0 0 10px #e6a84f}
+    .hero{padding:38px 0 28px;display:flex;justify-content:space-between;align-items:end;gap:24px}
+    h2{font-size:clamp(25px,4vw,42px);line-height:1.06;letter-spacing:-.05em;margin:8px 0 12px;max-width:650px}
+    .intro{color:var(--muted);max-width:610px;margin:0}
+    .tag{border:1px solid var(--line);border-radius:8px;padding:7px 10px;color:#b9c5d3;font-size:11px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+    .section-title{display:flex;justify-content:space-between;align-items:center;margin:20px 0 12px}
+    .section-title h3{font-size:13px;text-transform:uppercase;letter-spacing:.13em;margin:0;color:#c4cfdb}
+    .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    .card{background:linear-gradient(180deg,#141c27,#10161e);border:1px solid var(--line);border-radius:14px;padding:17px;min-height:126px}
+    .label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-weight:700}
+    .value{font-size:32px;font-weight:800;letter-spacing:-.05em;margin:11px 0 0;color:#e7edf4}
+    .unit{font-size:13px;color:var(--muted);font-weight:600;letter-spacing:0}
+    .lower{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;margin-top:12px}
+    .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;min-height:220px}
+    .panel h3{margin:0 0 6px;font-size:15px}.panel p{color:var(--muted);font-size:13px;margin:0}
+    .empty{height:128px;margin-top:16px;border:1px dashed #344354;border-radius:10px;display:grid;place-items:center;text-align:center;color:#8291a2;font-size:13px;padding:16px}
+    .steps{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+    .steps li{display:flex;gap:11px;align-items:flex-start;color:#bdc8d5;font-size:13px}
+    .num{flex:none;width:22px;height:22px;border-radius:7px;background:#172d39;color:var(--cyan);display:grid;place-items:center;font-size:11px;font-weight:800}
+    footer{margin-top:24px;border-top:1px solid var(--line);padding-top:18px;color:#728093;font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
+    @media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lower{grid-template-columns:1fr}.hero{align-items:flex-start;flex-direction:column}header{align-items:flex-start;flex-direction:column}}
+    @media(max-width:390px){.wrap{padding:20px 14px 40px}.card{padding:13px}.value{font-size:28px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="brand">
+        <div class="mark">FL</div>
+        <div><div class="eyebrow">Motorsport data project</div><h1>F1 Telemetry Lab</h1></div>
+      </div>
+      <div class="status"><span class="dot"></span> RECEIVER NOT CONNECTED</div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Proof of concept · Phase 01</div>
+        <h2>Every millisecond has a story.</h2>
+        <p class="intro">A telemetry analysis workspace for F1 25. First, we prove that real data can travel from your PS5 to your iPad. No invented readings, no pretend live feed.</p>
+      </div>
+      <div class="tag">PS5 + iPad workflow</div>
+    </section>
+
+    <div class="section-title"><h3>Live car telemetry</h3><span class="tag">Awaiting real packets</span></div>
+    <section class="grid" aria-label="Live telemetry readings">
+      <article class="card"><div class="label">Speed</div><div class="value">— <span class="unit">km/h</span></div></article>
+      <article class="card"><div class="label">Throttle</div><div class="value">— <span class="unit">%</span></div></article>
+      <article class="card"><div class="label">Brake</div><div class="value">— <span class="unit">%</span></div></article>
+      <article class="card"><div class="label">Gear</div><div class="value">—</div></article>
+    </section>
+
+    <section class="lower">
+      <article class="panel">
+        <h3>Telemetry signal</h3>
+        <p>We will draw the live trace only after the receiver supplies verified packet data.</p>
+        <div class="empty">No telemetry received yet<br>Signal graph will appear here after the connection test.</div>
+      </article>
+      <article class="panel">
+        <h3>First connection test</h3>
+        <p>Our next milestone is a real UDP packet from F1 25, not a visual demo.</p>
+        <ol class="steps">
+          <li><span class="num">01</span><span>Build or configure an iPad-side receiver that can listen on UDP port 20777.</span></li>
+          <li><span class="num">02</span><span>Point F1 25 telemetry at the iPad on the same Wi-Fi network.</span></li>
+          <li><span class="num">03</span><span>Confirm packet format 2025 and decode the speed, throttle, brake and gear fields.</span></li>
+        </ol>
+      </article>
+    </section>
+
+    <footer>
+      <span>F1 TELEMETRY LAB · EARLY DEVELOPMENT</span>
+      <span><a href="https://github.com/namishagarwal2021-netizen/F1-telemetry-tab">Source repository</a> · <a href="https://forums.ea.com/t5/s/tghpe58374/attachments/tghpe58374/f1-games-game-info-hub-en/61/4/Data%20Output%20from%20F1%2025%20v3.pdf">EA UDP specification</a></span>
+    </footer>
+  </main>
+</body>
+</html>
